@@ -85,7 +85,7 @@ footer{background:#29251f;color:#eee6d8;padding:35px 6%;display:flex;justify-con
       </div>
     </div>
     <p class="pay-note" style="border-top:1px solid var(--line);padding-top:12px"><b>After paying:</b> send your payment confirmation to Divine Swarna on WhatsApp. We will verify the payment before confirming your order. This demo checkout cannot automatically detect or verify a UPI payment.</p>
-    <button class="checkout" type="button" onclick="paymentDone()">I've paid — send order on WhatsApp</button>
+    <button class="checkout" type="button" onclick="paymentDone()">I've paid — send your address and contact number on WhatsApp</button>
   </div>
 </div>
 
@@ -118,7 +118,7 @@ function updateCart(){document.getElementById("cartCount").textContent=cart.redu
 function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("show")}
 function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
 function orderText(){return "Hello Divine Swarna! I would like to order:\n"+cart.map(x=>`${x.name} × ${x.qty} - ${money(x.price*x.qty)}`).join("\n")+"\nTotal: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0))}
-function whatsappOrder(){if(!cart.length){alert("Your bag is empty.");return}if(!STORE.whatsapp||STORE.whatsapp==="919876543210"){alert("Please add your real WhatsApp number in the STORE settings in index.html first.");return}window.open("https://wa.me/"+STORE.whatsapp+"?text="+encodeURIComponent(orderText()),"_blank")}
+function whatsappOrder(){if(!cart.length){alert("Your bag is empty.");return}if(!STORE.whatsapp||STORE.whatsapp==="+91 6380597094"){alert("Please add your real WhatsApp number in the STORE settings in index.html first.");return}window.open("https://wa.me/"+STORE.whatsapp+"?text="+encodeURIComponent(orderText()),"_blank")}
 
 function upiPay(){
   if(!cart.length){alert("Your bag is empty.");return}
