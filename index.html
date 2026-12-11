@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fffaf1">
+<title>Divine Swarna | A Touch of Divine Elegance</title>
+<style>
+:root{--gold:#b58a3b;--gold2:#d9bd7a;--ink:#29251f;--muted:#77716a;--cream:#fffaf1;--line:#eee5d5}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.top{background:#30291f;color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:1.2px}
+header{padding:22px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
+.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:2px;color:var(--gold);font-weight:bold}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-size:13px}nav a:hover{color:var(--gold)}
+.cartbtn{border:1px solid var(--gold);background:white;padding:10px 15px;border-radius:30px;cursor:pointer;color:var(--ink)}
+.hero{background:linear-gradient(110deg,rgba(30,24,17,.78),rgba(30,24,17,.12)),url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:390px;display:flex;align-items:center;padding:55px 9%;color:white}
+.hero-inner{max-width:540px}.eyebrow{letter-spacing:3px;font-size:11px;color:#f0d99e}.hero h1{font:normal clamp(38px,6vw,65px)/1.05 Georgia,serif;margin:17px 0}.hero p{line-height:1.7;color:#f6f0e7;max-width:440px}.goldbtn{display:inline-block;background:var(--gold);color:white;border:0;padding:14px 22px;text-decoration:none;border-radius:3px;letter-spacing:1px;font-size:12px;cursor:pointer;margin-top:12px}
+.wrap{padding:55px 6%}.section-head{text-align:center;margin-bottom:30px}.section-head small{color:var(--gold);letter-spacing:3px;font-size:10px}.section-head h2{font:normal 34px Georgia,serif;margin:10px 0}.section-head p{color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.cat{background:var(--cream);padding:25px 12px;text-align:center;border:1px solid var(--line);cursor:pointer}.cat span{display:block;font:25px Georgia;color:var(--gold);margin-bottom:10px}.cat b{font:normal 16px Georgia}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 25px}.filter{background:white;border:1px solid var(--line);padding:9px 15px;border-radius:30px;cursor:pointer;font-size:12px}.filter.active,.filter:hover{background:var(--ink);color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.product{border:1px solid var(--line);background:white}.product img{width:100%;height:220px;object-fit:cover;background:var(--cream)}.pbody{padding:15px}.category{font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}.product h3{font:normal 17px Georgia;margin:8px 0}.price{font-weight:bold;color:var(--ink);font-size:14px}.demo{font-size:10px;color:#9a9388;margin-top:6px}.add{width:100%;margin-top:12px;padding:11px;border:1px solid var(--gold);background:white;color:var(--gold);cursor:pointer}.add:hover{background:var(--gold);color:white}
+.about{background:var(--cream);text-align:center}.about p{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.8;font-size:14px}
+footer{background:#29251f;color:#eee6d8;padding:35px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}.footbrand{font:23px Georgia;color:#d9bd7a}.muted{color:#c5bdae;line-height:1.7}
+.overlay{position:fixed;inset:0;background:#0007;display:none;z-index:5}.drawer{position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:white;z-index:6;padding:22px;transform:translateX(110%);transition:.25s;overflow:auto}.drawer.open{transform:translateX(0)}.overlay.show{display:block}.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer h2{font:25px Georgia}.close{border:0;background:white;font-size:24px;cursor:pointer}.cartline{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.cartline button{border:0;background:none;color:#a33;cursor:pointer}.total{display:flex;justify-content:space-between;font-weight:bold;padding:20px 0}.checkout{width:100%;padding:14px;background:#218b52;color:white;border:0;cursor:pointer;margin:6px 0}.pay{background:#5b4a30}.note{font-size:11px;color:var(--muted);line-height:1.6}.empty{color:var(--muted);padding:25px 0}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}}
+@media(max-width:480px){.wrap{padding:40px 5%}.products{gap:10px}.product img{height:160px}.pbody{padding:10px}.product h3{font-size:15px}.hero{min-height:340px;padding:35px 7%}.brand{font-size:23px}}
+
+.payment-modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:center;justify-content:center;padding:16px}
+.payment-modal.show{display:flex}.payment-card{background:#fff;width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:22px;box-shadow:0 18px 60px #0004}
+.payment-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.payment-head h2{font:25px Georgia;margin:0}.payment-close{border:0;background:white;font-size:28px;cursor:pointer}
+.payment-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin-top:18px}
+.qr-panel{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:#fff}
+.qr-panel img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;image-rendering:auto}
+.payment-help{font-size:13px;color:var(--muted);line-height:1.65}
+.upi-copy{display:flex;gap:8px;align-items:center;border:1px solid var(--gold2);background:var(--cream);padding:10px;border-radius:8px;margin:10px 0;flex-wrap:wrap}
+.upi-copy strong{flex:1;overflow-wrap:anywhere}.small-btn{border:1px solid var(--gold);background:white;padding:8px 12px;border-radius:6px;cursor:pointer;color:var(--ink)}
+.pay-action{display:block;width:100%;padding:13px;margin-top:10px;border:0;border-radius:7px;background:#218b52;color:#fff;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
+.pay-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:520px){.payment-grid{grid-template-columns:1fr}.payment-card{padding:16px}.qr-panel img{max-width:260px}}
+
+</style>
+</head>
+<body>
+<div class="top">WELCOME TO DIVINE SWARNA · A TOUCH OF DIVINE ELEGANCE</div>
+<header>
+  <div><div class="brand">DIVINE SWARNA</div><div class="tag">A TOUCH OF DIVINE ELEGANCE</div></div>
+  <nav><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="cartbtn" onclick="openCart()">Bag (<span id="cartCount">0</span>)</button>
+</header>
+<section class="hero" id="home"><div class="hero-inner"><div class="eyebrow">CURATED WITH LOVE</div><h1>Find something<br>beautiful.</h1><p>Explore thoughtful finds for every day and every occasion. Discover your next favourite at Divine Swarna.</p><a class="goldbtn" href="#shop">EXPLORE THE COLLECTION</a></div></section>
+<section class="wrap" id="categories"><div class="section-head"><small>EXPLORE</small><h2>Shop by Category</h2><p>A little something for every style and occasion.</p></div>
+<div class="categories">
+<div class="cat" onclick="chooseCategory('Jewellery')"><span>✧</span><b>Jewellery</b></div>
+<div class="cat" onclick="chooseCategory('Home & Living')"><span>⌂</span><b>Home & Living</b></div>
+<div class="cat" onclick="chooseCategory('Gifts')"><span>♡</span><b>Gifts</b></div>
+<div class="cat" onclick="chooseCategory('Fashion & Accessories')"><span>◇</span><b>Fashion & Accessories</b></div>
+</div></section>
+<section class="wrap" id="shop"><div class="section-head"><small>THE COLLECTION</small><h2>Our Products</h2><p>These are sample listings. Replace them with your own products and prices before publishing.</p></div>
+<div class="filters" id="filters"><button class="filter active" onclick="filterProducts('All',this)">All</button><button class="filter" onclick="filterProducts('Jewellery',this)">Jewellery</button><button class="filter" onclick="filterProducts('Home & Living',this)">Home & Living</button><button class="filter" onclick="filterProducts('Gifts',this)">Gifts</button><button class="filter" onclick="filterProducts('Fashion & Accessories',this)">Accessories</button></div>
+<div class="products" id="products"></div></section>
+<section class="wrap about" id="about"><div class="section-head"><small>OUR STORY</small><h2>Welcome to Divine Swarna</h2></div><p>Divine Swarna brings together carefully selected finds across multiple categories. Our goal is to make discovering lovely products simple, delightful and convenient. Add your own brand story here.</p></section>
+<footer id="contact"><div><div class="footbrand">DIVINE SWARNA</div><p class="muted">A Touch of Divine Elegance</p></div><div><b>Contact & Orders</b><p class="muted">WhatsApp: Add your business number<br>Email: Add your email address</p></div><div><b>Shopping information</b><p class="muted">Delivery, returns and payment terms<br>Update these details before launch.</p></div></footer>
+<div class="overlay" id="overlay" onclick="closeCart()"></div><aside class="drawer" id="drawer"><div class="drawerhead"><h2>Your Shopping Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div><button class="checkout" onclick="whatsappOrder()">Order on WhatsApp</button><button class="checkout pay" onclick="upiPay()">Pay using UPI</button><p class="note">WhatsApp and UPI checkout need your business phone number and UPI ID to be added in the website settings. UPI payment is not confirmed automatically by this demo store.</p></aside>
+
+<div class="payment-modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle" onclick="if(event.target===this)closePayment()">
+  <div class="payment-card">
+    <div class="payment-head">
+      <h2 id="paymentTitle">Divine Swarna · Scan &amp; Pay</h2>
+      <button class="payment-close" type="button" onclick="closePayment()" aria-label="Close">&times;</button>
+    </div>
+    <p style="text-align:center;margin:14px 0 4px"><b>Complete your payment</b></p>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin:0">Scan this QR code using Google Pay, PhonePe, Paytm or any UPI app.</p>
+    <div class="payment-grid">
+      <div class="qr-panel">
+        <img src="divine_swarna_original_upi_qr.png" alt="Original Divine Swarna UPI QR code">
+        <p style="margin:10px 0 0;font-size:13px"><b>Canara Bank · 1560</b></p>
+      </div>
+      <div>
+        <p class="payment-help"><b>Order amount</b><br><span id="upiAmount" style="font-size:24px;color:var(--ink);font-weight:bold">₹0</span></p>
+        <p class="payment-help"><b>UPI ID</b></p>
+        <div class="upi-copy"><strong id="upiDisplay">6380597094-3@ybl</strong><button class="small-btn" type="button" onclick="copyUpi()">Copy</button></div>
+        <a class="pay-action" id="openUpiApp" href="#" onclick="return launchUpi()">Open UPI app on this device</a>
+        <p class="pay-note">On Windows, scan the QR code with your phone. On mobile, use the button above if a UPI app is installed.</p>
+      </div>
+    </div>
+    <p class="pay-note" style="border-top:1px solid var(--line);padding-top:12px"><b>After paying:</b> send your payment confirmation to Divine Swarna on WhatsApp. We will verify the payment before confirming your order. This demo checkout cannot automatically detect or verify a UPI payment.</p>
+    <button class="checkout" type="button" onclick="paymentDone()">I've paid — send order on WhatsApp</button>
+  </div>
+</div>
+
+<script>
+// EDIT THESE SETTINGS BEFORE LAUNCH:
+const STORE = {
+  whatsapp: "916380597094", // Replace with your WhatsApp number including country code, digits only. Example: 9198XXXXXXXX
+  upiId: "6380597094-3@ybl",    // Replace with your UPI ID
+  payeeName: "Divine Swarna"
+};
+// Replace sample product names, prices and image URLs with your real inventory.
+const products = [
+ {id:1,name:"Golden Glow Earrings",category:"Jewellery",price:499,image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"},
+ {id:2,name:"Everyday Pendant",category:"Jewellery",price:699,image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80"},
+ {id:3,name:"Elegant Home Accent",category:"Home & Living",price:849,image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80"},
+ {id:4,name:"Decorative Candle Set",category:"Home & Living",price:399,image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80"},
+ {id:5,name:"Thoughtful Gift Box",category:"Gifts",price:599,image:"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80"},
+ {id:6,name:"Celebration Hamper",category:"Gifts",price:999,image:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80"},
+ {id:7,name:"Classic Everyday Bag",category:"Fashion & Accessories",price:799,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80"},
+ {id:8,name:"Style Accessory",category:"Fashion & Accessories",price:349,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"}
+];
+let cart=[];
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function renderProducts(list=products){document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><img src="${p.image}" alt="${p.name}" loading="lazy"><div class="pbody"><div class="category">${p.category}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><div class="demo">Sample product — edit before launch</div><button class="add" onclick="addToCart(${p.id})">ADD TO BAG</button></div></article>`).join("")}
+function filterProducts(cat,btn){document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");renderProducts(cat==="All"?products:products.filter(p=>p.category===cat))}
+function chooseCategory(cat){document.querySelectorAll(".filter").forEach(b=>{b.classList.toggle("active",b.textContent===cat||(cat==="Fashion & Accessories"&&b.textContent==="Accessories"))});renderProducts(products.filter(p=>p.category===cat));document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+function addToCart(id){const p=products.find(x=>x.id===id);const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();openCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cartline"><div><b>${x.name}</b><br>${x.qty} × ${money(x.price)}</div><div>${money(x.qty*x.price)}<br><button onclick="removeItem(${x.id})">Remove</button></div></div>`).join(""):'<div class="empty">Your bag is empty. Add a product to get started.</div>'}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("show")}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+function orderText(){return "Hello Divine Swarna! I would like to order:\n"+cart.map(x=>`${x.name} × ${x.qty} - ${money(x.price*x.qty)}`).join("\n")+"\nTotal: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0))}
+function whatsappOrder(){if(!cart.length){alert("Your bag is empty.");return}if(!STORE.whatsapp||STORE.whatsapp==="919876543210"){alert("Please add your real WhatsApp number in the STORE settings in index.html first.");return}window.open("https://wa.me/"+STORE.whatsapp+"?text="+encodeURIComponent(orderText()),"_blank")}
+
+function upiPay(){
+  if(!cart.length){alert("Your bag is empty.");return}
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  document.getElementById("upiAmount").textContent=money(total);
+  document.getElementById("upiDisplay").textContent=STORE.upiId;
+  document.getElementById("paymentModal").classList.add("show");
+}
+function closePayment(){document.getElementById("paymentModal").classList.remove("show")}
+function copyUpi(){
+  const value=STORE.upiId;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(value).then(()=>alert("UPI ID copied."));
+  }else{
+    const field=document.createElement("textarea");field.value=value;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();alert("UPI ID copied.");
+  }
+}
+function launchUpi(){
+  if(!cart.length)return false;
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const url="upi://pay?pa="+encodeURIComponent(STORE.upiId)+"&pn="+encodeURIComponent(STORE.payeeName)+"&am="+total+"&cu=INR&tn="+encodeURIComponent("Divine Swarna order");
+  window.location.href=url;
+  return false;
+}
+function paymentDone(){
+  if(!cart.length){alert("Your bag is empty.");return}
+  const message="Hello Divine Swarna! I have made a UPI payment for this order. Please verify it.\\n"+orderText();
+  window.open("https://wa.me/"+STORE.whatsapp+"?text="+encodeURIComponent(message),"_blank");
+}
+
+renderProducts();updateCart();
+</script>
+</body></html>
